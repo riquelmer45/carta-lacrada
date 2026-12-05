@@ -14,7 +14,7 @@ Personalize o nome do jogador pela URL: `https://seu-site.vercel.app/?para=Thori
 ## Link do Discord
 
 Defina a variável `VITE_DISCORD_URL` (copie `.env.example` para `.env.local` no dev).
-Sem ela, o botão final aparece como "portal selado".
+Sem ela, usa o convite padrão https://discord.gg/DcMzs2McVq.
 
 ## Deploy na Vercel
 

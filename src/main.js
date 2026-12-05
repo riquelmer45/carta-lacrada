@@ -1,7 +1,7 @@
 import "./style.css";
 
 // ====== Configuração: defina VITE_DISCORD_URL na Vercel (ou em .env.local) ======
-const DISCORD_URL = (import.meta.env.VITE_DISCORD_URL || "").trim(); // ex.: "https://discord.gg/abc123"
+const DISCORD_URL = (import.meta.env.VITE_DISCORD_URL || "https://discord.gg/DcMzs2McVq").trim();
 
 const $ = (id) => document.getElementById(id);
 const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
