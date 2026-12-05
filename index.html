@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uma carta lacrada</title>
+<meta name="description" content="Uma carta lacrada com cera vermelha chegou para você. Abra-a com cuidado.">
+<meta property="og:title" content="Uma carta lacrada chegou para você">
+<meta property="og:description" content="Selada com cera vermelha e assinada com um floreio exagerado. Waterdeep aguarda.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#120c08">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&family=Pinyon+Script&display=swap" rel="stylesheet">
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="luz" aria-hidden="true"></div>
+<div class="fogo" id="fogo" aria-hidden="true"></div>
+
+<section class="cena" id="cena-envelope">
+  <div class="palco" id="palco">
+    <button class="envelope" id="envelope" aria-label="Romper o selo de cera e abrir a carta">
+      <div class="env-fundo"></div>
+      <div class="env-carta"></div>
+      <div class="env-frente"></div>
+      <div class="env-aba"></div>
+      <span class="env-para">Para<b id="nome-env">quem ousar abrir</b></span>
+      <span class="selo" id="selo"><span class="metade e"></span><span class="metade d"></span></span>
+    </button>
+    <p class="dica">Toque no selo de cera para rompê-lo</p>
+  </div>
+</section>
+
+<section class="cena" id="cena-carta" hidden>
+  <article class="carta" id="carta" aria-label="Carta de Volothamp Geddarm">
+    <p class="local">Distrito do Castelo, Waterdeep, escrita à luz de vela</p>
+    <p class="saudacao" id="saudacao">A Vossa Mercê,</p>
+    <p class="sub">alma de coragem comprovada (ou, ao menos, muitíssimo bem recomendada).</p>
+    <p class="capitular">Saudações! Quem lhe escreve é ninguém menos que Volothamp Geddarm: viajante incansável, sábio de renome e autor de obras indispensáveis, como o célebre <i>Guia de Monstros de Volo</i>. Sim, <i>aquele</i> Volo. Pode respirar fundo; eu espero.</p>
+    <p>Escrevo porque Waterdeep, a Cidade dos Esplendores, anda menos esplêndida do que de costume. Algo se move nos becos e porões da cidade e, por uma infeliz coincidência, um querido amigo meu foi engolido por essa escuridão. Sumiu sem deixar rastro, e a Guarda da Cidade tem, digamos, assuntos mais urgentes do que um velho cronista aflito.</p>
+    <p>Preciso de gente de confiança: olhos atentos, língua discreta e lâmina (ou feitiço) à mão. Seu nome chegou até mim por fontes que juro jamais revelar, e eu, que já descrevi beholders, dragões e sogras, sei reconhecer talento quando ouço falar dele.</p>
+    <p>Ofereço uma recompensa generosa em dragões de ouro, minha eterna gratidão e, quem sabe, uma menção honrosa em meu próximo livro. As menções honrosas, aviso, são disputadíssimas.</p>
+    <svg class="orn" viewBox="0 0 120 14" aria-hidden="true"><path d="M2 7h44M74 7h44" stroke="#3a1f0c" stroke-width="1"/><path d="M60 1l6 6-6 6-6-6z" fill="#7a1212"/><circle cx="50" cy="7" r="1.8" fill="#3a1f0c"/><circle cx="70" cy="7" r="1.8" fill="#3a1f0c"/></svg>
+    <p>Procure-me na taverna <b>Yawning Portal</b>, no Distrito do Castelo. Peça uma bebida a Durnan, ignore o enorme poço no meio do salão e procure o cavalheiro mais elegante do recinto. Serei eu.</p>
+    <p>Venha só, ou acompanhado apenas de quem tiver recebido uma carta igual a esta. Waterdeep tem ouvidos demais.</p>
+    <p class="fecho">Com estima e alguma pressa,</p>
+    <div class="assina">
+      <span class="nome-volo">Volothamp Geddarm<span class="apelido">“Volo”, para os íntimos e os leitores</span></span>
+      <span id="selo-assina" aria-hidden="true"></span>
+    </div>
+    <p class="ps">P.S.: Uma pequena precaução arcana: esta carta foi encantada para se consumir em chamas assim que Vossa Mercê aceitar o chamado. Nada pessoal. São hábitos de quem já foi perseguido por mais de um mago.</p>
+    <div class="aceite">
+      <button class="btn-cera" id="aceitar">Aceito o chamado</button>
+      <p class="aviso">Ao aceitar, a carta arde e o caminho até a taverna se revela.</p>
+    </div>
+  </article>
+</section>
+
+<section class="cena" id="cena-final" hidden>
+  <div class="final">
+    <svg class="brasa-ico" viewBox="0 0 84 84" aria-hidden="true"><defs><radialGradient id="gb" cx=".5" cy=".6" r=".5"><stop offset="0" stop-color="#ffd27a"/><stop offset=".5" stop-color="#e06a1c"/><stop offset="1" stop-color="#e06a1c" stop-opacity="0"/></radialGradient></defs><circle cx="42" cy="50" r="30" fill="url(#gb)" opacity=".55"/><path d="M42 12c6 12 18 18 18 34a18 18 0 0 1-36 0c0-9 5-14 9-19 1 6 4 9 7 10-2-9 0-17 2-25z" fill="#f0a23a"/><path d="M42 36c3 6 9 9 9 16a9 9 0 0 1-18 0c0-5 3-8 5-10 1 3 2 4 4 5 0-4 0-8 0-11z" fill="#ffe2a0"/></svg>
+    <h1>As cinzas ainda estão mornas.</h1>
+    <p id="texto-final">O chamado foi aceito. Os demais convocados já se reúnem à luz das velas da Yawning Portal, e sua cadeira junto à lareira está reservada.</p>
+    <a class="btn-portal" id="portal" href="#">Entrar na Yawning Portal<small>servidor da campanha no Discord</small></a>
+    <button class="reler" id="reler">Reler a carta</button>
+  </div>
+</section>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

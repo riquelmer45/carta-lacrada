@@ -1,0 +1,89 @@
+/* VOICE: teatral e caloroso, como o próprio Volo. Uma carta de verdade, não uma página web.
+   IDEA: uma carta lacrada entregue numa taverna à luz de velas; abre-se e, ao final, arde. */
+:root{color-scheme:dark;--noite:#120c08;--madeira:#2a1a10;--perg:#ead9b0;--tinta:#2b1a0e;--cera:#9b1c1c;--brasa:#e0a33f;--creme:#f3e6c8}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;color:var(--creme);font:17px/1.6 "IM Fell English",Georgia,serif;overflow-x:clip;
+  background:radial-gradient(ellipse 70% 55% at 50% 0%,rgba(255,170,80,.16),transparent 70%),radial-gradient(ellipse 90% 60% at 50% 110%,rgba(255,110,40,.10),transparent 60%),var(--noite);background-attachment:fixed}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brasa);outline-offset:4px}
+.cena{min-height:100svh;display:grid;place-items:center;padding:clamp(24px,5vw,64px) 16px;position:relative;z-index:2}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.luz{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 40%,transparent 35%,rgba(0,0,0,.65) 100%);animation:vela 6s infinite}
+.fogo{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:0;background:radial-gradient(ellipse at 50% 60%,rgba(255,140,40,.35),rgba(255,80,20,.08) 45%,transparent 70%);mix-blend-mode:screen}
+@keyframes vela{0%,100%{opacity:1}20%{opacity:.9}23%{opacity:.97}50%{opacity:.88}70%{opacity:.95}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== Envelope ===== */
+.palco{display:grid;justify-items:center;gap:28px;transition:opacity .5s,transform .5s}
+.palco.sai{opacity:0;transform:scale(.92) translateY(-20px)}
+.envelope{position:relative;width:min(86vw,520px);aspect-ratio:1.6;border:0;padding:0;background:none;cursor:pointer;perspective:1200px;filter:drop-shadow(0 28px 40px rgba(0,0,0,.7))}
+.envelope>div{position:absolute;inset:0}
+.env-fundo{background:#cdb684;border-radius:4px}
+.env-carta{inset:6% 6% 4%!important;background:var(--perg);border-radius:2px;box-shadow:inset 0 0 18px rgba(120,70,20,.35);transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+.env-carta::before{content:"";position:absolute;inset:14% 12% auto;height:52%;background:repeating-linear-gradient(transparent 0 11px,rgba(60,35,15,.22) 11px 12px)}
+.env-frente{background:linear-gradient(160deg,#e3cd9b,#d4bb86);clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);border-radius:4px;box-shadow:inset 0 -10px 30px rgba(110,70,30,.25)}
+.env-frente::before,.env-frente::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,rgba(110,70,30,.28) 50%,transparent 50.4%)}
+.env-frente::after{transform:scaleX(-1)}
+.env-aba{z-index:4;background:linear-gradient(180deg,#d8c08c,#c9ae76);clip-path:polygon(0 0,100% 0,50% 57%);transform-origin:50% 0;transition:transform .7s cubic-bezier(.5,0,.3,1),filter .7s;border-radius:4px 4px 0 0}
+.envelope.aberto .env-aba{transform:rotateX(180deg);filter:brightness(.8)}
+.envelope.aba-atras .env-aba{z-index:0}
+.envelope.sobe .env-carta{transform:translateY(-58%)}
+.env-fundo{z-index:0}.env-carta{z-index:1}.env-frente{z-index:2}
+.env-para{position:absolute;z-index:3;left:0;right:0;bottom:11%;color:#4a2c14;text-align:center;font:italic 15px/1.2 "IM Fell English",serif}
+.env-para b{display:block;font:400 clamp(26px,6vw,40px)/1.1 "Pinyon Script",cursive;margin-top:2px;padding:0 8%;overflow-wrap:anywhere}
+.selo{position:absolute;z-index:5;left:50%;top:57%;width:clamp(70px,17vw,96px);aspect-ratio:1;transform:translate(-50%,-62%)}
+.selo .metade{position:absolute;inset:0;transition:transform .55s cubic-bezier(.4,0,.6,1),opacity .55s .1s}
+.selo .metade svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 4px rgba(0,0,0,.45))}
+.selo .e{clip-path:polygon(0 0,52% 0,46% 38%,55% 60%,47% 100%,0 100%)}
+.selo .d{clip-path:polygon(52% 0,100% 0,100% 100%,47% 100%,55% 60%,46% 38%)}
+.selo::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px solid rgba(224,163,63,.55);animation:pulso 2.2s ease-out infinite;pointer-events:none}
+@keyframes pulso{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.envelope.rompido .selo::after{display:none}
+.envelope.rompido .selo .e{transform:translate(-34px,70px) rotate(-40deg);opacity:0}
+.envelope.rompido .selo .d{transform:translate(30px,80px) rotate(35deg);opacity:0}
+.dica{margin:0;color:var(--brasa);font:500 15px/1.4 Cinzel,serif;letter-spacing:.02em;text-align:center;opacity:.9}
+.envelope.rompido~.dica{opacity:0;transition:opacity .3s}
+
+/* ===== Carta ===== */
+.carta{position:relative;width:min(680px,100%);margin:0 auto;padding:clamp(30px,7vw,72px) clamp(22px,7vw,68px) clamp(34px,6vw,60px);color:var(--tinta);border-radius:3px;
+  background:radial-gradient(ellipse at 18% 12%,rgba(255,250,230,.45),transparent 42%),radial-gradient(ellipse at 85% 92%,rgba(120,70,20,.2),transparent 45%),radial-gradient(circle at 72% 28%,rgba(140,90,30,.12),transparent 22%),
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .42 0 0 0 0 .27 0 0 0 0 .1 0 0 0 .2 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),var(--perg);
+  box-shadow:inset 0 0 70px rgba(110,60,20,.5),inset 0 0 6px rgba(80,40,10,.55),0 34px 70px rgba(0,0,0,.7);
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.carta.desdobra{animation:desdobra 1.1s cubic-bezier(.2,.7,.2,1) both;transform-origin:50% 0}
+@keyframes desdobra{from{opacity:0;transform:perspective(1400px) rotateX(-65deg) translateY(30px) scaleY(.7)}60%{opacity:1}to{opacity:1;transform:none}}
+.carta p{margin:0 0 1em;font-size:clamp(17px,2.4vw,19px);line-height:1.62;text-wrap:pretty}
+.local{text-align:right;font-style:italic;font-size:15px!important;opacity:.75;margin-bottom:2em!important}
+.saudacao{font:700 clamp(19px,3vw,23px)/1.3 Cinzel,serif!important;margin-bottom:.2em!important;overflow-wrap:anywhere}
+.sub{font-style:italic;opacity:.8;margin-bottom:1.6em!important}
+.capitular::first-letter{float:left;font:700 3.6em/.82 "Cinzel Decorative",serif;color:var(--cera);margin:.06em .1em 0 0}
+.orn{display:block;width:120px;height:14px;margin:1.6em auto;opacity:.55}
+.fecho{margin-top:1.8em!important;font-style:italic}
+.assina{display:flex;align-items:center;gap:18px;margin:.2em 0 1.6em}
+.assina svg{width:64px;height:64px;flex:none;transform:rotate(-12deg);filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+.nome-volo{font:400 clamp(34px,7vw,50px)/1 "Pinyon Script",cursive;color:#3a1f0c}
+.apelido{display:block;font:italic 14px/1.4 "IM Fell English",serif;opacity:.75;margin-top:4px}
+.ps{font-size:16px!important;font-style:italic;border-top:1px solid rgba(60,35,15,.25);padding-top:1em}
+.aceite{display:grid;justify-items:center;gap:10px;margin-top:2em}
+.btn-cera{min-height:52px;padding:12px 30px;border:0;border-radius:40px;cursor:pointer;color:#fbe9d0;font:700 17px/1 Cinzel,serif;letter-spacing:.03em;
+  background:radial-gradient(circle at 35% 30%,#c94040,#8d1717 60%,#5e0d0d);box-shadow:0 6px 0 #4a0909,0 10px 22px rgba(60,10,10,.45),inset 0 2px 2px rgba(255,200,180,.35);transition:transform .15s,box-shadow .15s}
+.btn-cera:hover{transform:translateY(-2px)}
+.btn-cera:active{transform:translateY(3px);box-shadow:0 3px 0 #4a0909,0 6px 14px rgba(60,10,10,.45)}
+.btn-cera:disabled{cursor:default;opacity:.85}
+.aviso{font-size:14px!important;opacity:.7;margin:0!important;text-align:center}
+.chamas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;border-radius:3px}
+
+/* ===== Final ===== */
+.final{max-width:560px;text-align:center;display:grid;justify-items:center;gap:18px;animation:surge 1.4s ease both}
+@keyframes surge{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.brasa-ico{width:84px;height:84px}
+.final h1{margin:0;font:700 clamp(30px,6vw,46px)/1.08 Cinzel,serif;color:var(--creme);text-wrap:balance;text-shadow:0 0 30px rgba(255,140,40,.35)}
+.final p{margin:0;font-size:18px;color:#e4d3b0;text-wrap:pretty}
+.btn-portal{display:inline-flex;flex-direction:column;align-items:center;gap:4px;min-height:56px;justify-content:center;padding:12px 30px;border-radius:12px;text-decoration:none;color:#1b0f06;
+  background:linear-gradient(180deg,#f0c26a,#d0902f);box-shadow:0 0 0 1px #8a5a1c,0 10px 30px rgba(224,163,63,.3);font:700 18px/1.1 Cinzel,serif;transition:transform .15s,box-shadow .15s}
+.btn-portal small{font:italic 14px/1 "IM Fell English",serif;opacity:.8}
+.btn-portal:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #8a5a1c,0 14px 36px rgba(224,163,63,.45)}
+.btn-portal[aria-disabled=true]{filter:grayscale(.6) brightness(.8);cursor:default;transform:none}
+.reler{background:none;border:0;cursor:pointer;color:var(--brasa);text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 12px;font-size:16px}
